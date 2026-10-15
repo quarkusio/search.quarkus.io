@@ -7,5 +7,6 @@ export interface Guide {
     content?: [string] | string;
     categories?: string;
     origin?: string;
+    status?: string;
     pinned?: boolean;
 }
