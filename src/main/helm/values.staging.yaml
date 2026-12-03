@@ -2,7 +2,7 @@ app:
   envs:
     QUARKUS_PROFILE: 'staging'
     # Avoid overloading the rather resource-constrained Search backend instance
-    INDEXING_QUEUE_COUNT: '4'
+    INDEXING_QUEUE_COUNT: '3'
     INDEXING_BULK_SIZE: '10'
   resources:
     # When changing the memory limit for staging make sure to update the `test.jvm.args` value in the pom.
