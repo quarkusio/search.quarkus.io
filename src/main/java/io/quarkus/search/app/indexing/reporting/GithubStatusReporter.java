@@ -7,7 +7,6 @@ import static io.quarkus.search.app.util.Streams.toStream;
 import static io.quarkus.search.app.util.UncheckedIOFunction.uncheckedIO;
 
 import java.io.IOException;
-import java.sql.Date;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
@@ -177,7 +176,7 @@ class GithubStatusReporter implements StatusReporter {
     }
 
     private Stream<GHIssueComment> getStatusCommentsSince(GHIssue issue, Instant since) {
-        return toStream(issue.queryComments().since(Date.from(since)).list())
+        return toStream(issue.queryComments().since(since).list())
                 .filter(uncheckedIO(
                         (GHIssueComment comment) -> comment.getBody().startsWith(STATUS_REPORT_HEADER))::apply);
     }
