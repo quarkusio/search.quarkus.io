@@ -42,8 +42,6 @@ import org.kohsuke.github.GHWorkflow;
 import org.kohsuke.github.GHWorkflowRun;
 import org.kohsuke.github.GitHub;
 
-import io.vertx.core.impl.ConcurrentHashSet;
-
 @ApplicationScoped
 public class FetchingService {
 
@@ -63,7 +61,7 @@ public class FetchingService {
     GitHubClients gitHubClients;
 
     private final Map<URI, GitCloneDirectory.Details> detailsCache = new ConcurrentHashMap<>();
-    private final Set<CloseableDirectory> tempDirectories = new ConcurrentHashSet<>();
+    private final Set<CloseableDirectory> tempDirectories = ConcurrentHashMap.newKeySet();
 
     public QuarkiverseIO fetchQuarkiverseIo(FailureCollector failureCollector) throws IOException {
         CloseableDirectory tempDir = CloseableDirectory.temp("quarkiverse-io");

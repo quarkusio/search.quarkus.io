@@ -3,6 +3,7 @@ package io.quarkus.search.app.entity;
 import java.util.EnumSet;
 import java.util.Set;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public enum Language {
@@ -33,7 +34,7 @@ public enum Language {
         return code;
     }
 
-    @SuppressWarnings("unused")
+    @JsonCreator
     public static Language fromString(String value) {
         for (Language language : values()) {
             if (language.code.equalsIgnoreCase(value)) {
