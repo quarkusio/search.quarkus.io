@@ -3,9 +3,13 @@ package io.quarkus.search.app.util;
 import java.io.IOException;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Produces;
 import jakarta.inject.Inject;
+import jakarta.inject.Singleton;
 
 import org.kohsuke.github.GitHub;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import io.quarkiverse.githubapp.GitHubClientProvider;
 
@@ -14,6 +18,13 @@ import io.quarkiverse.githubapp.GitHubClientProvider;
  */
 @ApplicationScoped
 public class GitHubClients {
+
+    // Remove once quarkus-github-app uses Jackson 3. Version 2.16 still injects a Jackson 2 mapper.
+    @Produces
+    @Singleton
+    static ObjectMapper githubObjectMapper() {
+        return new ObjectMapper();
+    }
 
     @Inject
     GitHubClientProvider clientProvider;
